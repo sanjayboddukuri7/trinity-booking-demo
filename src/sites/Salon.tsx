@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Check, Clock, Crown, Scissors, Sparkles, Star } from "lucide-react";
 import { PH, inr } from "../models";
 import { Reveal, SplitWords, reducedMotion, scrollToId, useHorizontal } from "../trinity/kit";
-import { Confirmed, DateStrip, Eyebrow, Faq, Img, Shell, dayLabel, days, fmt, iso, okPhone, taken, useBookings, type Booking } from "../site";
+import { Confirmed, DateStrip, Eyebrow, Faq, Img, Shell, dayLabel, days, fmt, iso, okPhone, taken, useBookings, type Booking, Voices } from "../site";
 
 const MENU = [
   { cat: "Hair", items: [["Haircut & styling", 45, 699], ["Hair spa", 60, 1499], ["Global colour", 120, 3999], ["Keratin smoothening", 150, 5999], ["Blow-dry", 30, 499]] },
@@ -35,6 +35,7 @@ export default function Salon() {
       <Team who={who} setWho={setWho} />
       <Gallery />
       <Book picked={picked} who={who} toggle={toggle} />
+      <Voices eyebrow="Guests say" title="Booked in a minute, loved for weeks." items={[{"text": "I booked at midnight, picked my stylist, and walked straight in at 11. No waiting at all.", "name": "Meghana R.", "role": "Hair colour · sample review"}, {"text": "Best bridal trial I have had. They saved my look so the wedding day was stress-free.", "name": "Ayesha K.", "role": "Bridal makeup · sample review"}, {"text": "Changing my slot took two taps. Small thing, but it is why I keep coming back.", "name": "Karthik V.", "role": "Haircut & beard · sample review"}]} />
       <section className="py-20"><div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
         <Reveal><Eyebrow>Good to know</Eyebrow><h2 className="mt-3 font-display text-5xl">Before your visit</h2></Reveal>
         <Faq items={[{ q: "Can I change or cancel?", a: "Yes, from My bookings, up to 2 hours before your slot, at no charge." }, { q: "Do I pay now?", a: "No. You pay at the salon after your service, by UPI, card or cash." }, { q: "Which products do you use?", a: "L'Oréal Professionnel and Olaplex for hair, and dermatologist-approved brands for skin." }]} />

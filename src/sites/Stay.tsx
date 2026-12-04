@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { BedDouble, ChevronLeft, ChevronRight, Coffee, Flame, Leaf, Minus, Mountain, Plus, Users, Wifi } from "lucide-react";
 import { PH, inr, type Photo } from "../models";
 import { Parallax, Reveal, SplitWords, reducedMotion, scrollToId } from "../trinity/kit";
-import { Confirmed, Eyebrow, Faq, Img, Shell, iso, okPhone, taken, useBookings, type Booking } from "../site";
+import { Confirmed, Eyebrow, Faq, Img, Shell, iso, okPhone, taken, useBookings, type Booking, Voices } from "../site";
 
 type Room = { k: string; t: string; rate: number; max: number; pics: Photo[]; d: string; feats: string[] };
 const ROOMS: Room[] = [
@@ -30,6 +30,7 @@ export default function Stay() {
       <Rooms room={room} setRoom={setRoom} />
       <Book room={room} setRoom={setRoom} />
       <Experiences />
+      <Voices eyebrow="Guests say" title="Woke up to the hills." items={[{"text": "The view from the hill room at sunrise is worth the whole trip. The host was so warm.", "name": "Priya & Vivek", "role": "Hill room, 2 nights · sample review"}, {"text": "We saw real availability and booked direct, cheaper than the big apps.", "name": "Rohan S.", "role": "Family cottage · sample review"}, {"text": "Home food, bonfire, and total quiet. Exactly what we needed after a long year.", "name": "Anjali T.", "role": "Weekend stay · sample review"}]} />
       <section id="location" className="py-20 scroll-mt-20"><div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
         <Reveal><Eyebrow>Getting here</Eyebrow><h2 className="mt-3 font-display text-5xl font-semibold">6 km from Madikeri</h2><p className="mt-3 text-muted">260 km from Bengaluru (5.5 hrs), 140 km from Mangaluru airport. Free pickup from Madikeri bus stand.</p></Reveal>
         <Faq items={[{ q: "Check-in and check-out?", a: "Check-in from 1 pm, check-out by 11 am. Early check-in when rooms are free." }, { q: "Is the road okay for cars?", a: "Yes, a tarred road till the gate. The last 300 m is gravel but fine for any car." }, { q: "Cancellation?", a: "Full refund up to 7 days before, 50% up to 3 days before." }]} />

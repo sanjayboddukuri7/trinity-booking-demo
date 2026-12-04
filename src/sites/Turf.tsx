@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { Car, Droplets, Lightbulb, Minus, Plus, Share2, ShowerHead, Trophy, Users, Zap } from "lucide-react";
 import { PH, inr, type Photo } from "../models";
 import { Reveal, reducedMotion, scrollToId } from "../trinity/kit";
-import { Confirmed, DateStrip, Eyebrow, Faq, Img, Shell, dayLabel, days, fmt, iso, okPhone, taken, useBookings, type Booking } from "../site";
+import { Confirmed, DateStrip, Eyebrow, Faq, Img, Shell, dayLabel, days, fmt, iso, okPhone, taken, useBookings, type Booking, Voices } from "../site";
 
 type Sport = { k: string; t: string; courts: string[]; base: number; peak: number; p: Photo; players: number };
 const SPORTS: Sport[] = [
@@ -27,6 +27,7 @@ export default function Turf() {
       <Sports sport={sport} setSport={setSport} />
       <Grid sport={sport} setSport={setSport} />
       <Leagues />
+      <Voices eyebrow="Players say" title="Book the slot, just show up and play." items={[{"text": "Our Sunday football group books the 6 am slot every week in under a minute.", "name": "Arjun & team", "role": "5-a-side · sample review"}, {"text": "Split the payment with the team inside the app. No more chasing friends for money.", "name": "Nikhil P.", "role": "Box cricket · sample review"}, {"text": "The floodlights and the surface are great, and booking is even better.", "name": "Sana M.", "role": "Badminton · sample review"}]} />
       <section className="py-20"><div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
         <Reveal><Eyebrow>Rules</Eyebrow><h2 className="mt-3 font-display text-4xl font-bold uppercase">Before you play</h2></Reveal>
         <Faq items={[{ q: "What if it rains?", a: "Our turfs have covered roofs. If play is stopped, we move your slot for free." }, { q: "Can I cancel?", a: "Free cancellation up to 6 hours before. After that, you can move the slot once." }, { q: "Do you rent equipment?", a: "Balls, bats and rackets are free. Shoes on rent for ₹50." }]} />

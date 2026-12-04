@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Baby, Bone, Brain, Building2, Ear, HeartPulse, Search, Smile, Stethoscope, UserRound, Video } from "lucide-react";
 import { PH, inr } from "../models";
 import { CountUp, Parallax, Reveal, SplitWords, scrollToId } from "../trinity/kit";
-import { Confirmed, DateStrip, Eyebrow, Faq, Img, Shell, dayLabel, days, fmt, iso, okPhone, taken, useBookings, type Booking } from "../site";
+import { Confirmed, DateStrip, Eyebrow, Faq, Img, Shell, dayLabel, days, fmt, iso, okPhone, taken, useBookings, type Booking, Voices } from "../site";
 
 const SPECS = [
   { t: "General physician", i: Stethoscope }, { t: "Cardiology", i: HeartPulse }, { t: "Paediatrics", i: Baby }, { t: "Orthopaedics", i: Bone },
@@ -37,6 +37,7 @@ export default function Clinic() {
       <Specialities spec={spec} setSpec={setSpec} />
       <Doctors spec={spec} pick={pick} />
       <Book doc={doc} setDoc={setDoc} />
+      <Voices eyebrow="Patients say" title="Seen on time. Every time." items={[{"text": "I booked the paediatrician online and we were in within ten minutes of our slot.", "name": "Lakshmi N.", "role": "Paediatrics · sample review"}, {"text": "Reports came on WhatsApp the same evening, with a note from the doctor.", "name": "Rahul D.", "role": "Health check-up · sample review"}, {"text": "No more standing in the queue at 7 am for a token. This is how clinics should work.", "name": "Fatima Z.", "role": "General medicine · sample review"}]} />
       <Visit />
     </Shell>
   );

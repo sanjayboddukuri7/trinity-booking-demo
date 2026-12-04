@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CalendarCheck, CalendarPlus, Check, ChevronDown, Menu, Ticket, Trash2, X } from "lucide-react";
 import { creditUrl, MODELS, photoUrl, type Photo } from "./models";
 import { PrototypeBar, PrototypeEnding, Reveal, ScrollProgress, scrollToId, useTheme } from "./trinity/kit";
+import { QuoteWall } from "./trinity/deep";
 
 /* Shared pieces for the four booking sites: dates, slots, tickets and "my bookings". */
 
@@ -243,3 +244,18 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export { Reveal };
+
+/** Client quotes: a heading plus the rotating quote wall. */
+export function Voices({ eyebrow = "Kind words", title, items }: { eyebrow?: string; title: string; items: { text: string; name: string; role?: string }[] }) {
+  return (
+    <section className="py-24">
+      <div className="wrap">
+        <Reveal className="max-w-2xl mb-10">
+          <span className="text-xs font-bold uppercase tracking-[0.22em] text-accent">{eyebrow}</span>
+          <h2 className="mt-3 font-display text-4xl sm:text-5xl font-bold leading-tight">{title}</h2>
+        </Reveal>
+        <QuoteWall items={items} />
+      </div>
+    </section>
+  );
+}
