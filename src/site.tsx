@@ -217,17 +217,27 @@ export function DateStrip({ list, value, onChange, closed }: { list: Date[]; val
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="divide-y divide-line border-y border-line">
-      {items.map((f, i) => (
-        <div key={f.q}>
-          <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} className="w-full flex items-center justify-between gap-4 py-5 text-left font-semibold text-lg">
-            {f.q}<motion.span animate={{ rotate: open === i ? 180 : 0 }}><ChevronDown className="w-5 h-5" /></motion.span>
-          </button>
-          <AnimatePresence initial={false}>
-            {open === i && <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden text-muted pb-5 pr-8">{f.a}</motion.p>}
-          </AnimatePresence>
-        </div>
-      ))}
+    <div className="space-y-3">
+      {items.map((f, i) => {
+        const on = open === i;
+        return (
+          <motion.div key={f.q} layout initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
+            className={"rounded-2xl border overflow-hidden transition-colors duration-300 " + (on ? "bg-accent text-on-accent border-transparent shadow-[0_24px_50px_-28px_var(--accent)]" : "bg-card border-line hover:border-accent")}>
+            <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} className="w-full flex items-center gap-4 p-5 text-left">
+              <span className={"font-display text-2xl tabular-nums w-9 shrink-0 " + (on ? "opacity-70" : "text-accent")}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="flex-1 font-semibold text-lg">{f.q}</span>
+              <motion.span animate={{ rotate: on ? 180 : 0 }}><ChevronDown className="w-5 h-5" /></motion.span>
+            </button>
+            <AnimatePresence initial={false}>
+              {on && (
+                <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden px-5 pb-5 pl-[4.25rem] opacity-90">
+                  {f.a}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
